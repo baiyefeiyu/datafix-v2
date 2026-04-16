@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# 数据目录
+beiyuan-material-data/
+
+# 日志
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code
+.claude/sessions/
+.claude/history.jsonl
+
+# 项目中的备份/临时文件
+src/*.backup
+src/*.old
+src/backup_*.py
+main_backup.py
+main_temp.py

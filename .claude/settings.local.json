@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python:*)",
+      "Bash(python3:*)",
+      "Bash(pip install:*)",
+      "Bash(source venv/bin/activate)",
+      "Bash(pip show:*)",
+      "Bash(du:*)",
+      "Bash(pkill -f \"streamlit run\")",
+      "Bash(curl:*)",
+      "Bash(ls -la *.log)",
+      "Read(//home/baiyefeiyu/claude-workspace/**)",
+      "Bash(pkill -f \"streamlit.*8501\")",
+      "Bash(EMAIL=\"\" python3 -m streamlit run src/main.py --server.port 8503 --server.address 0.0.0.0)",
+      "Bash(netstat -tlnp)",
+      "Bash(EMAIL=\"\" timeout 10s python3 -m streamlit run src/main.py --server.port 8504 --server.address 0.0.0.0)",
+      "Bash(pkill:*)",
+      "Bash(kill 20560)",
+      "Bash(./status.sh 2>&1)",
+      "Bash(./start.sh 2>&1)",
+      "Bash(./restart.sh 2>&1)",
+      "Bash(./restart.sh)",
+      "Bash(ls -la *.xlsx)",
+      "Bash(venv/bin/python -c \"\nimport pandas as pd\ndf = pd.read_excel\\('优百导出原始数据 - 模板调整后.xlsx'\\)\nprint\\('列名:'\\)\nfor i, col in enumerate\\(df.columns\\):\n    print\\(f'  {i}: {col}'\\)\nprint\\(f'\\\\n总列数：{len\\(df.columns\\)}'\\)\nprint\\(f'\\\\n总行数：{len\\(df\\)}'\\)\nprint\\('\\\\n前 2 行数据:'\\)\nfor col in df.columns[:10]:\n    print\\(f'{col}: {df[col].iloc[0]}'\\)\n\" 2>&1)",
+      "Bash(venv/bin/python -c \"\nimport pandas as pd\ndf = pd.read_excel\\('/home/baiyefeiyu/claude-workspace/complete_material_similarity_dev/优百导出原始数据 - 模板调整后.xlsx'\\)\nprint\\('列名:'\\)\nfor i, col in enumerate\\(df.columns\\):\n    print\\(f'  {i}: {col}'\\)\nprint\\(f'\\\\n总列数：{len\\(df.columns\\)}'\\)\nprint\\(f'\\\\n总行数：{len\\(df\\)}'\\)\nprint\\('\\\\n前 2 行数据:'\\)\nfor col in df.columns[:15]:\n    print\\(f'{col}: {df[col].iloc[0]}'\\)\n\" 2>&1)",
+      "Bash(find /home/baiyefeiyu/claude-workspace/complete_material_similarity_dev -name *.xlsx)",
+      "Bash(venv/bin/python -c \"\nimport pandas as pd\ndf = pd.read_excel\\('wuliao/物料大类.xlsx'\\)\nprint\\('物料大类 列名:'\\)\nfor i, col in enumerate\\(df.columns\\):\n    print\\(f'  {i}: {col}'\\)\nprint\\(f'\\\\n数据样例:'\\)\nprint\\(df.head\\(10\\).to_dict\\(\\)\\)\n\" 2>&1)",
+      "Bash(venv/bin/python -m py_compile src/faiss_similarity.py)",
+      "Bash(./stop.sh)",
+      "Bash(./start.sh)",
+      "Bash(venv/bin/python test_spec_conflict.py)",
+      "Bash(venv/bin/python test_e2e.py)",
+      "Bash(venv/bin/python -c \"\nfrom src.gpu_similarity import has_model_code_conflict\n\ndesc_a = 'PLC 控制模块 CJ1W-PH41U'\ndesc_b = 'PLC 控制模块 CJ1W-DA042V'\n\nconflict, codes_a, codes_b = has_model_code_conflict\\(desc_a, desc_b\\)\nprint\\(f'描述 A: {desc_a}'\\)\nprint\\(f'描述 B: {desc_b}'\\)\nprint\\(\\)\nprint\\(f'冲突检测：{conflict}'\\)\nprint\\(f'代码 A: {codes_a}'\\)\nprint\\(f'代码 B: {codes_b}'\\)\n\")",
+      "Bash(rsync:*)",
+      "Bash(mkdir -p /home/baiyefeiyu/claude-workspace/项目备份/complete_material_similarity_dev)",
+      "Bash(mv /home/baiyefeiyu/claude-workspace/项目备份/* /home/baiyefeiyu/claude-workspace/项目备份/complete_material_similarity_dev/)",
+      "Bash(mv /home/baiyefeiyu/claude-workspace/项目备份/.claude /home/baiyefeiyu/claude-workspace/项目备份/complete_material_similarity_dev/)",
+      "Bash(mv /home/baiyefeiyu/claude-workspace/项目备份/.streamlit /home/baiyefeiyu/claude-workspace/项目备份/complete_material_similarity_dev/)"
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+# =========================================
+# 物料相似度计算规则配置文件
+# =========================================
+# 此配置文件用于控制相似度计算的关键差异惩罚系数
+# 在不同服务器部署时，复制此文件可保持相同的相似度判断规则
+# =========================================
+
+# 关键差异惩罚系数
+# 系数范围：0.0 - 1.0
+# - 1.0: 无关键差异，不惩罚
+# - 0.0: 完全不同，彻底排除
+key_difference_penalties:
+  # 完全不同的型号代码（如 HPV vs LQ-TBPD）
+  # 例如：引发剂 HPV 和 引发剂 LQ-TBPD 是完全不同的型号
+  different_model_code: 0.2
+
+  # 同系列不同型号（如 SG-5 vs SG-3）
+  # 例如：PVC SG-5 和 PVC SG-3 是同一系列不同规格
+  same_series_different_model: 0.5
+
+  # 部分代码差异（如 CNP vs BNP，只有一个字母不同）
+  partial_code_difference: 0.6
+
+  # 规格尺寸不同（如 35×85×5cm vs 40×40×5cm）
+  # 例如：托盘 35×85×5cm 和 托盘 40×40×5cm 尺寸完全不同
+  #      金手指胶带 40mm×33000mm×0.1mm 和 20mm×33000mm×0.06mm 不同规格
+  #      热熔胶带 75mm 和 75mm×5m 格式/规格都不同
+  size_mismatch: 0.4
+
+  # 浓度/纯度不同（如 75% vs 95%）
+  # 例如：引发剂 CNP 75% 和 引发剂 CNP 95% 浓度不同
+  concentration_mismatch: 0.5
+
+  # 小类编码不同（跨类别）
+  # 当两个物料的小类编码不同时，应用此惩罚系数
+  # 例如：化工原料-树脂-PVC 树脂 vs 包装材料 - 塑料包装 - 塑料薄膜
+  different_category_penalty: 0.3
+
+# 相似度阈值配置
+similarity_threshold:
+  # 默认显示阈值
+  default: 0.7
+  # 最低允许阈值
+  minimum: 0.5
+  # 最高允许阈值
+  maximum: 0.95
+
+# 型号代码识别规则
+model_code_patterns:
+  # 最小代码长度（字母数）
+  min_code_length: 2
+  # 是否识别带短横线的代码（如 LQ-TBPD）
+  recognize_hyphenated: true
+  # 是否识别带数字的代码（如 SG-5）
+  recognize_numeric: true
+
+# 尺寸识别规则
+size_recognition:
+  # 启用的单位
+  enabled_units: ["mm", "cm", "m", "英寸"]
+  # 尺寸分隔符（支持 × x X）
+  separators: ["×", "x", "X"]
+
+# 浓度识别规则
+concentration_recognition:
+  # 启用浓度识别
+  enabled: true
+  # 浓度符号
+  symbols: ["%"]
+
+# 颜色识别规则（硬编码在代码中，此处仅供记录）
+# 支持的颜色词：黄色、白色、黑色、红色、蓝色、绿色、灰色、棕色、紫色、橙色、粉色、青色、透明
+# 颜色不同惩罚系数：0.3（硬编码）
+# 示例：PVC 重载地胶 黄色 vs PVC 重载地胶 白色 → 不同物料
+
+# 产品类型识别规则（通用算法，配置仅供参考）
+# 系统采用"核心词 + 排除规则"的通用识别框架
+# 新增产品类型请在 src/gpu_similarity.py 的 PRODUCT_CATEGORIES 字典中配置
+
+# 混合判断配置（规则 + 模型语义分析）
+hybrid_judgment:
+  # 是否启用混合判断
+  enabled: true
+  # 名称语义相似度阈值（低于此值认为名称差异大）
+  # 推荐范围：0.6 - 0.7
+  # - 调高：更严格，更多物料被判为不同类
+  # - 调低：更宽松，更多物料被判为同类
+  name_similarity_threshold: 0.65
+  # 是否在批量分析时启用模型语义分析
+  # ⚠️ 警告：启用后会显著降低性能（约 100-1000 倍）
+  # 建议：仅在单对物料对比时启用，批量分析时禁用
+  enable_in_batch: false
+
+# 物料模版配置
+# 新版物料模版包含以下 10 个字段：
+# 1. 大类编码 (category_code)   - 如：01 (化工原料)
+# 2. 大类名称 (category_name)   - 如：化工原料
+# 3. 中类编码 (sub_category_code)    - 如：0101 (树脂)
+# 4. 中类名称 (sub_category_name)    - 如：树脂
+# 5. 小类编码 (fine_category_code)   - 如：010101 (PVC 树脂)
+# 6. 小类名称 (fine_category_name)   - 如：PVC 树脂
+# 7. 物料编码 (material_code)   - 如：M001
+# 8. 物料名称 (material_name)   - 如：PVC 树脂 SG-5 级
+# 9. 计量单位 (unit)            - 如：吨
+# 10. 物料描述 (material_desc)  - 如：PVC 树脂 SG-5 级 工业用 GB/T 5761-2006
+material_template:
+  # 分类层级权重（用于相似度计算时的加权）
+  category_weights:
+    small_category: 0.5    # 小类相同权重最高
+    medium_category: 0.3   # 中类相同权重次之
+    large_category: 0.2    # 大类相同权重最低
+
+# 跨类别筛选配置
+cross_category_filter:
+  # 是否启用跨类别筛选
+  enabled: true
+  # 跨类别筛选阈值系数（相对于基础阈值的比例）
+  # 例如：基础阈值 0.7，则跨类别阈值为 0.7 * 0.7 = 0.49
+  threshold_coefficient: 0.7

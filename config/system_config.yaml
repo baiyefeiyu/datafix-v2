@@ -1,0 +1,56 @@
+# =========================================
+# 系统配置文件
+# =========================================
+# 在不同服务器部署时，只需修改此文件即可适配新环境
+# =========================================
+
+# 服务器配置
+server:
+  host: "0.0.0.0"
+  port: 8501
+  # 是否启用 HTTPS
+  enable_https: false
+  # 是否启用 XSRF 保护
+  enable_xsrf: false
+
+# GPU 配置
+gpu:
+  # 是否启用 GPU 加速
+  enabled: true
+  # CUDA 可见设备 ID
+  cuda_visible_devices: "0"
+  # BERT 模型名称
+  model_name: "bert-base-chinese"
+  # 批次大小（根据显存调整，RTX 3060 12GB 推荐 32）
+  batch_size: 32
+  # 最大文本长度
+  max_length: 128
+  # PyTorch CUDA 内存配置
+  cuda_alloc_conf: "max_split_size_mb:512"
+
+# 日志配置
+logging:
+  # 日志级别：DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+  # 日志文件路径
+  file: "logs/app.log"
+  # 是否输出到控制台
+  console: true
+
+# 数据目录配置
+data:
+  # 知识图谱数据存储路径
+  knowledge_graph: "data/knowledge_graph.json"
+  # 上传文件临时目录
+  upload_temp: "data/uploads"
+  # 结果导出目录
+  exports: "data/exports"
+
+# 备份配置
+backup:
+  # 是否启用自动备份
+  enabled: true
+  # 备份目录
+  directory: "data/backups"
+  # 保留备份数量
+  keep_count: 5

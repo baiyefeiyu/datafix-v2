@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  beiyuan-material-platform:
+    build: .
+    container_name: beiyuan-material-platform
+    ports:
+      - "8502:8501"
+    volumes:
+      - ./beiyuan-material-data:/app/beiyuan-material-data
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+      - STREAMLIT_SERVER_ENABLE_CORS=false
+      - STREAMLIT_SERVER_ENABLE_XSRF_PROTECTION=false
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8501/_stcore/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
