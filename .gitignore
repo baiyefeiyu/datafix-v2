@@ -28,6 +28,26 @@ Thumbs.db
 .claude/sessions/
 .claude/history.jsonl
 
+# 根目录下的临时/修复脚本
+fix_*.py
+*_clean.py
+*_full.py
+*_start.py
+*_backup.py
+*_backup
+fixed_*.py
+further_*.py
+modern_*.py
+optimize_*.py
+refactor_*.py
+remove_*.py
+ultimate_*.py
+update_*.py
+debug_*.py
+rebuild_*.py
+precise_*.py
+clean_*.py
+
 # 项目中的备份/临时文件
 src/*.backup
 src/*.old
