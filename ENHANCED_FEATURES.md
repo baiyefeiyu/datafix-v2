@@ -182,7 +182,7 @@ cd /home/baiyefeiyu/claude-workspace/complete_material_similarity_dev
 ./start_gpu.sh
 ```
 
-访问：`http://192.168.2.5:8501`
+访问：`http://192.168.2.5:16601`
 
 ---
 

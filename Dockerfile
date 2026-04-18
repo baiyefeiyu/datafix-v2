@@ -16,7 +16,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 RUN python -c "import jieba; jieba.initialize()"
 
 # 复制应用代码
-COPY src/main.py .
+COPY main.py .
+COPY .streamlit/ .streamlit/
 
 # 创建数据目录
 RUN mkdir -p /app/beiyuan-material-data

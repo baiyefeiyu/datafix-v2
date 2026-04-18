@@ -28,5 +28,5 @@ chmod +x scripts/start.sh
 
 echo ""
 echo "🎉 部署完成！"
-echo "🌐 请在浏览器中访问: http://$(hostname -I | awk '{print $1}'):8501"
+echo "🌐 请在浏览器中访问: http://$(hostname -I | awk '{print $1}'):16601"
 echo "📋 按照页面指引开始使用物料相似度对比功能"

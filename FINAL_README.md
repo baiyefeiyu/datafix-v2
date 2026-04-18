@@ -70,7 +70,7 @@ chmod +x scripts/start.sh
 ```
 
 ### 访问平台
-服务启动后，在浏览器访问：`http://[Linux服务器IP]:8501`
+服务启动后，在浏览器访问：`http://[Linux服务器IP]:16601`
 
 ## 使用指南
 
@@ -165,7 +165,7 @@ overall_sim = 0.8 * desc_similarity + 0.2 * name_similarity
 如遇问题，请联系项目开发团队：
 - 检查 `./scripts/start.sh` 输出的详细状态
 - 查看Docker容器日志：`docker logs beiyuan-material-platform`
-- 确认防火墙和网络策略允许8501端口访问
+- 确认防火墙和网络策略允许16601端口访问
 
 ---
 **北元化工物料相似度对比平台** | 陕北元化工专用 | 企业数字化转型工具

@@ -29,7 +29,7 @@ chmod +x install.sh start.sh stop.sh restart.sh status.sh
 ./start.sh
 
 # 6. 访问服务
-# 浏览器打开：http://服务器 IP:8501
+# 浏览器打开：http://服务器 IP:16601
 ```
 
 ---
@@ -137,7 +137,7 @@ key_difference_penalties:
 ```yaml
 server:
   host: "0.0.0.0"    # 监听地址
-  port: 8501         # 服务端口
+  port: 16601         # 服务端口
 
 gpu:
   enabled: true              # 是否启用 GPU
@@ -156,7 +156,7 @@ gpu:
 tail -f logs/app.log
 
 # 检查端口占用
-netstat -tuln | grep 8501
+netstat -tuln | grep 16601
 
 # 强制停止后重启
 ./stop.sh

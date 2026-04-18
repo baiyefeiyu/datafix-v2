@@ -44,7 +44,7 @@ export CUDA_VISIBLE_DEVICES=0
 export PYTORCH_CUDA_ALLOC_CONF=max_split_size_mb:512
 
 # 启动应用
-venv/bin/python -m streamlit run src/main.py --server.port=8501 --server.address=0.0.0.0
+venv/bin/python -m streamlit run src/main.py --server.port=16601 --server.address=0.0.0.0
 ```
 
 ---

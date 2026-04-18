@@ -39,7 +39,11 @@ fi
 echo ""
 
 # 检查端口
-PORT=8501
+CONFIG_FILE="config/system_config.yaml"
+if [ -f "$CONFIG_FILE" ]; then
+    PORT=$(grep "port:" "$CONFIG_FILE" | awk '{print $2}' | tr -d '"')
+fi
+PORT=${PORT:-8501}
 if command -v netstat &> /dev/null; then
     if netstat -tuln | grep -q ":$PORT "; then
         echo -e "端口 $PORT: \033[0;32m监听中\033[0m"

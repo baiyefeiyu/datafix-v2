@@ -70,7 +70,7 @@ cd /home/baiyefeiyu/claude-workspace/complete_material_similarity_dev
 cd /home/baiyefeiyu/claude-workspace/complete_material_similarity_dev
 source venv/bin/activate
 export CUDA_VISIBLE_DEVICES=0
-python -m streamlit run src/main_gpu.py --server.port=8501 --server.address=0.0.0.0
+python -m streamlit run src/main_gpu.py --server.port=16601 --server.address=0.0.0.0
 ```
 
 ### 方法 3: 后台运行

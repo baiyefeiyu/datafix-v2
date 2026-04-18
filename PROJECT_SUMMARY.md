@@ -88,7 +88,7 @@ chmod +x scripts/start.sh
 ```
 
 ### 3. 访问平台
-服务启动后，浏览器访问：`http://[Linux服务器IP]:8501`
+服务启动后，浏览器访问：`http://[Linux服务器IP]:16601`
 
 ### 4. 停止服务
 ```bash

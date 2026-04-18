@@ -162,7 +162,7 @@ main() {
     echo "重要提示："
     echo "1. 请重新登录系统或执行 'newgrp docker' 使用户组生效"
     echo "2. 接下来请运行 './start.sh' 启动平台服务"
-    echo "3. 服务启动后访问 http://[Linux服务器IP]:8501"
+    echo "3. 服务启动后访问 http://[Linux服务器IP]:16601"
     echo ""
     echo "💡 如果遇到权限问题，可能需要重新登录系统后再启动服务"
 }

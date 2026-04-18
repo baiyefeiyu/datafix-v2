@@ -100,7 +100,7 @@ if [ ! -f "config/system_config.yaml" ]; then
 # 系统配置
 server:
   host: "0.0.0.0"
-  port: 8501
+  port: 16601
 
 gpu:
   enabled: true
@@ -131,5 +131,5 @@ echo ""
 echo "查看状态："
 echo "  ./status.sh"
 echo ""
-echo "访问地址：http://localhost:8501"
+echo "访问地址：http://localhost:16601"
 echo ""

@@ -307,40 +307,69 @@ def to_excel(df):
 
 
 def main():
-    # 自定义CSS样式 - 符合To B系统规范
+    # 自定义CSS样式 - 科技感数智化深色主题
     st.markdown("""
     <style>
+    /* CSS 变量定义 */
+    :root {
+        --bg-primary: #0a0e17;
+        --bg-surface: #111827;
+        --bg-surface-alt: #1a1f2e;
+        --border-color: #1e293b;
+        --border-glow: #06b6d4;
+        --accent-primary: #06b6d4;
+        --accent-secondary: #3b82f6;
+        --text-primary: #f1f5f9;
+        --text-secondary: #94a3b8;
+        --text-muted: #64748b;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --error: #ef4444;
+    }
+
     /* 全局样式 */
     html, body, [class*="css"] {
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Roboto, sans-serif;
     }
 
-    /* 整体背景色与侧边栏协调 */
+    /* 主背景 */
     .main .block-container {
-        background-color: #f8fafc; /* 更亮的背景色 */
-        padding-top: 1rem;
+        background-color: var(--bg-primary);
+        padding-top: 2rem;
+        padding-bottom: 2rem;
     }
 
-    /* 主要内容区与侧边栏统一背景色，更好的视觉连贯性，避免深色背景 */
+    /* 主内容区 */
     .main .block-container > div:nth-child(2) {
-        background-color: #ffffff; /* 纯白背景确保最佳的文字可读性 */
-        border-radius: 8px;
-        padding: 20px;
-        border: 1px solid #e2e8f0;
+        background-color: var(--bg-surface);
+        border-radius: 12px;
+        padding: 24px;
+        border: 1px solid var(--border-color);
         margin: 0 10px;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
     }
 
-    /* 顶部状态栏样式 */
+    /* 顶部状态栏 - 渐变背景 + 发光顶线 */
     .top-status-bar {
-        background-color: #ffffff;
-        border-bottom: 1px solid #e2e8f0;
+        background: linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);
+        border-bottom: 1px solid var(--border-glow);
         padding: 16px 24px;
         margin: -2rem -2rem 2rem -2rem;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        border-radius: 8px 8px 0 0;
+        border-radius: 12px 12px 0 0;
+        position: relative;
+        overflow: hidden;
+    }
+    .top-status-bar::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
     }
 
     /* 面包屑导航 */
@@ -348,219 +377,314 @@ def main():
         display: flex;
         align-items: center;
         gap: 8px;
-        color: #64748b;
+        color: var(--text-muted);
         font-size: 14px;
     }
 
     .breadcrumb-item {
-        color: #475569;
+        color: var(--text-secondary);
         text-decoration: none;
     }
 
     .breadcrumb-separator {
-        color: #94a3b8;
+        color: var(--text-muted);
     }
 
-    /* 主标题样式 */
+    /* 主标题 - 渐变文字 */
     .main-title {
         font-size: 22px;
         font-weight: 600;
-        color: #1e293b;
+        color: var(--text-primary);
         margin-bottom: 0;
+        background: linear-gradient(135deg, var(--text-primary), var(--accent-primary));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
     }
 
-    /* 侧边栏样式 - 统一配色风格 */
+    /* 侧边栏样式 */
     [data-testid="stSidebar"] {
-        background-color: #f1f5f9 !important;
-        border-right: 1px solid #e2e8f0;
+        background-color: var(--bg-surface) !important;
+        border-right: 1px solid var(--border-color);
         padding: 1rem 0.8rem;
     }
 
-    [data-testid="stSidebar"] .css-1d3fdmu {
-        background-color: #f1f5f9 !important;
-    }
-
-    [data-testid="stSidebar"] .css-10y5uf9 {
-        background-color: #f1f5f9 !important;
-    }
-
-    /* 侧边栏内容样式 */
-    [data-testid="stSidebar"] [data-testid="stScrollable"] {
-        background-color: #f1f5f9 !important;
-    }
-
-    [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
-        background-color: #f1f5f9 !important;
-    }
-
+    [data-testid="stSidebar"] [data-testid="stScrollable"],
+    [data-testid="stSidebar"] [data-testid="stVerticalBlock"],
     [data-testid="stSidebar"] [data-testid="stContainer"] {
-        background-color: #f1f5f9 !important;
+        background-color: transparent !important;
     }
 
-    /* 侧边栏菜单项样式 - 添加分割效果和更好的视觉层次 */
+    /* 侧边栏菜单项 */
     [data-testid="stSidebar"] [data-testid="stSelectbox"],
     [data-testid="stSidebar"] [data-testid="stRadio"],
     [data-testid="stSidebar"] [data-testid="stButton"] {
         margin-bottom: 1rem;
         padding: 0.8rem;
         border-radius: 8px;
-        border: 1px solid #e2e8f0;
-        background-color: #ffffff;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-surface-alt);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
     }
 
-    /* 侧边栏文字颜色以确保可读性 */
+    /* 侧边栏文字颜色 */
     [data-testid="stSidebar"] * {
-        color: #1e293b !important;
+        color: var(--text-primary) !important;
     }
 
     [data-testid="stSidebar"] .stRadio > div[label] {
-        color: #1e293b !important;
+        color: var(--text-primary) !important;
     }
 
     [data-testid="stSidebar"] label {
-        color: #1e293b !important;
+        color: var(--text-secondary) !important;
         font-weight: 500 !important;
     }
 
     [data-testid="stSidebar"] h1, [data-testid="stSidebar"] h2, [data-testid="stSidebar"] h3 {
-        color: #0f172a !important;
+        color: var(--text-primary) !important;
     }
 
-    /* 模块卡片样式 - 与整体配色协调，确保背景和文字互不干扰 */
-    .module-card {
-        background-color: #ffffff; /* 纯白背景以确保文字清晰度 */
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
-        padding: 20px;
+    [data-testid="stSidebar"] hr {
+        border-color: var(--border-color) !important;
+    }
+
+    /* 侧边栏标题 */
+    .sidebar-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--accent-primary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 0;
+        margin-bottom: 12px;
+        text-shadow: 0 0 12px rgba(6, 182, 212, 0.3);
+    }
+
+    /* 卡片通用样式 - 毛玻璃效果 */
+    .module-card,
+    .filter-section,
+    .results-section {
+        background: linear-gradient(135deg, var(--bg-surface) 0%, rgba(17, 24, 39, 0.8) 100%);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 24px;
         margin-bottom: 16px;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .module-card:hover,
+    .filter-section:hover,
+    .results-section:hover {
+        border-color: rgba(6, 182, 212, 0.3);
+        box-shadow: 0 4px 20px rgba(6, 182, 212, 0.1);
     }
 
-    .module-header {
+    .module-header,
+    .results-header {
         font-size: 18px;
         font-weight: 600;
-        color: #1e293b;
+        color: var(--text-primary);
         margin-bottom: 16px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border-color);
         display: flex;
         align-items: center;
         gap: 8px;
     }
 
-    /* 表格样式 */
-    .dataframe-container {
-        overflow-x: auto;
-    }
-
-    /* 按钮样式 - 与整体配色协调 */
-    .stButton > button {
-        border-radius: 6px;
-        height: 36px;
-        padding: 0 16px;
-        border: 1px solid #cbd5e1;
-    }
-
-    .primary-button {
-        background-color: #3b82f6 !important;
-        color: white !important;
-        border: 1px solid #3b82f6 !important;
-    }
-
-    .secondary-button {
-        background-color: #ffffff !important;
-        color: #3b82f6 !important;
-        border: 1px solid #3b82f6 !important;
-    }
-
-    /* 输入框样式 */
-    .stTextInput > div > div > input,
-    .stSelectbox > div > div > input,
-    .stSlider > div > div > div {
-        border-radius: 6px;
-        border: 1px solid #cbd5e1;
-    }
-
-    /* 仪表盘指标样式 - 确保背景与文字的良好对比 */
+    /* 仪表盘指标 - 发光数值显示 */
     .dashboard-metric {
-        background-color: #ffffff;
-        border-radius: 8px;
-        padding: 16px;
+        background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-surface-alt) 100%);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        padding: 20px 16px;
         text-align: center;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .dashboard-metric::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+        opacity: 0.6;
+    }
+    .dashboard-metric:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(6, 182, 212, 0.15);
+        border-color: rgba(6, 182, 212, 0.3);
     }
 
     .metric-value {
-        font-size: 24px;
-        font-weight: 600;
-        color: #1e293b;
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--accent-primary);
+        text-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        letter-spacing: -0.5px;
     }
 
     .metric-label {
         font-size: 12px;
-        color: #64748b;
-        margin-top: 4px;
+        color: var(--text-muted);
+        margin-top: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
 
-    /* 筛选区样式 - 避免深色背景，确保文字可读性 */
-    .filter-section {
-        background-color: #ffffff;
-        border-radius: 8px;
-        padding: 20px;
-        margin-bottom: 16px;
-        border: 1px solid #e2e8f0;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-    }
-
-    /* 结果展示区样式 - 避免深色背景 */
-    .results-section {
-        background-color: #ffffff;
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
-        padding: 20px;
-        margin-top: 16px;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-    }
-
-    .results-header {
-        font-size: 18px;
-        font-weight: 600;
-        color: #1e293b;
-        margin-bottom: 16px;
-    }
-
-    /* 分页和操作区样式 - 避免深色背景 */
+    /* 分页和操作区 */
     .pagination-section {
-        background-color: #ffffff;
-        border-top: 1px solid #e2e8f0;
+        background-color: var(--bg-surface);
+        border-top: 1px solid var(--border-color);
         padding: 16px 20px;
         margin: 16px -20px -20px -20px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.02);
+        color: var(--text-secondary);
     }
 
-    /* 标签页样式 - 与整体设计协调 */
+    /* 按钮样式 */
+    .stButton > button {
+        border-radius: 8px;
+        height: 40px;
+        padding: 0 20px;
+        border: 1px solid var(--border-color);
+        background-color: var(--bg-surface-alt);
+        color: var(--text-primary);
+        font-weight: 500;
+        transition: all 0.2s ease;
+    }
+    .stButton > button:hover {
+        border-color: var(--accent-primary);
+        box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+    }
+
+    /* 状态指示器 - 脉冲圆点 */
+    .status-indicator {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-secondary);
+        font-size: 14px;
+    }
+    .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: var(--success);
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.6);
+        animation: pulse-dot 2s infinite;
+    }
+    .status-dot--inactive {
+        background-color: var(--warning);
+        box-shadow: 0 0 8px rgba(245, 158, 11, 0.6);
+    }
+    @keyframes pulse-dot {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+
+    /* 表格样式 */
+    [data-testid="stDataFrame"],
+    .stDataFrame {
+        border-radius: 8px !important;
+        border: 1px solid var(--border-color) !important;
+    }
+    table {
+        border-collapse: separate !important;
+        border-spacing: 0 !important;
+    }
+    table thead th {
+        background-color: var(--bg-surface-alt) !important;
+        color: var(--accent-primary) !important;
+        border-bottom: 1px solid var(--border-color) !important;
+        font-weight: 600 !important;
+    }
+    table tbody tr {
+        background-color: var(--bg-surface) !important;
+        color: var(--text-primary) !important;
+    }
+    table tbody tr:nth-child(even) {
+        background-color: var(--bg-surface-alt) !important;
+    }
+    table tbody tr:hover {
+        background-color: rgba(6, 182, 212, 0.08) !important;
+    }
+
+    /* 输入框样式 */
+    .stTextInput > div > div > input,
+    .stSelectbox > div > div > input,
+    .stNumberInput > div > div > input {
+        background-color: var(--bg-surface-alt) !important;
+        color: var(--text-primary) !important;
+        border-radius: 8px !important;
+        border: 1px solid var(--border-color) !important;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stTextInput > div > div > input:focus,
+    .stSelectbox > div > div > input:focus,
+    .stNumberInput > div > div > input:focus {
+        border-color: var(--accent-primary) !important;
+        box-shadow: 0 0 0 2px rgba(6, 182, 212, 0.15) !important;
+    }
+
+    /* 标签页样式 */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 24px;
-        border-bottom: 1px solid #e2e8f0;
+        gap: 8px;
+        border-bottom: 1px solid var(--border-color);
     }
-
     .stTabs [data-baseweb="tab"] {
-        padding: 8px 16px;
-        border-radius: 6px 6px 0 0;
-        border: 1px solid transparent;
-        border-bottom: none;
+        padding: 10px 20px;
+        border-radius: 8px 8px 0 0;
+        color: var(--text-secondary) !important;
+        transition: all 0.2s ease;
+    }
+    .stTabs [data-baseweb="tab"]:hover {
+        background-color: var(--bg-surface-alt);
+        color: var(--text-primary) !important;
+    }
+    .stTabs [aria-selected="true"] {
+        background-color: var(--bg-surface-alt) !important;
+        color: var(--accent-primary) !important;
+        border-bottom: 2px solid var(--accent-primary) !important;
     }
 
-    .stTabs [data-baseweb="tab"]:hover {
-        background-color: #f8fafc;
+    /* Streamlit 原生组件适配 */
+    .stProgress > div > div > div {
+        background-color: var(--accent-primary) !important;
+    }
+    div[data-baseweb="slider"] > div > div {
+        background-color: var(--accent-primary) !important;
+    }
+
+    /* 滚动条样式 */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: var(--bg-surface);
+        border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: var(--border-color);
+        border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--text-muted);
     }
 
     /* 响应式调整 */
     @media (max-width: 768px) {
-        .module-card {
+        .module-card, .filter-section, .results-section {
             padding: 16px;
         }
 
@@ -574,13 +698,22 @@ def main():
         .main .block-container > div:nth-child(2) {
             margin: 0 5px;
         }
+
+        .metric-value {
+            font-size: 22px;
+        }
     }
     </style>
     """, unsafe_allow_html=True)
 
     # 左侧导航栏
     with st.sidebar:
-        st.markdown("<div class='module-header'>🧪 北元化工物料平台</div>", unsafe_allow_html=True)
+        st.markdown("""
+<div class='sidebar-title'>
+    <span class='sidebar-icon'>🧪</span>
+    <span>北元化工物料平台</span>
+</div>
+""", unsafe_allow_html=True)
 
         st.markdown("---")
 
@@ -625,7 +758,10 @@ def main():
             </div>
         </div>
         <div>
-            <span>当前状态: {'🟢 高级功能可用' if TRANSFORMERS_AVAILABLE else '🟡 传统模式'}</span>
+            <span class='status-indicator'>
+                <span class='status-dot{' status-dot--inactive' if not TRANSFORMERS_AVAILABLE else ''}'></span>
+                {'高级功能可用' if TRANSFORMERS_AVAILABLE else '传统模式'}
+            </span>
         </div>
     </div>
     """, unsafe_allow_html=True)
@@ -695,8 +831,15 @@ def main():
 
         with col2:
             template_data = {
+                '大类编码': ['01', '01'],
+                '大类名称': ['化工原料', '化工原料'],
+                '中类编码': ['0101', '0101'],
+                '中类名称': ['树脂', '树脂'],
+                '小类编码': ['010101', '010101'],
+                '小类名称': ['PVC树脂', 'PVC树脂'],
                 '物料编码': ['M001', 'M002'],
                 '物料名称': ['PVC树脂SG-5级', '工业级PVC树脂SG5型'],
+                '计量单位': ['吨', '吨'],
                 '物料长描述': ['PVC树脂SG-5级 工业用 质量标准GB/T 5761-2006', '工业级PVC树脂SG5型 符合国家标准']
             }
             template_df = pd.DataFrame(template_data)
@@ -729,8 +872,15 @@ def main():
                 st.info("请按照模板格式准备物料数据")
 
                 template_data = {
+                    '大类编码': ['01', '01'],
+                    '大类名称': ['化工原料', '化工原料'],
+                    '中类编码': ['0101', '0101'],
+                    '中类名称': ['树脂', '树脂'],
+                    '小类编码': ['010101', '010101'],
+                    '小类名称': ['PVC树脂', 'PVC树脂'],
                     '物料编码': ['M001', 'M002'],
                     '物料名称': ['PVC树脂SG-5级', '工业级PVC树脂SG5型'],
+                    '计量单位': ['吨', '吨'],
                     '物料长描述': ['PVC树脂SG-5级 工业用 质量标准GB/T 5761-2006', '工业级PVC树脂SG5型 符合国家标准']
                 }
                 template_df = pd.DataFrame(template_data)
@@ -830,7 +980,7 @@ def main():
                     st.dataframe(df.head(), height=300, use_container_width=True)
 
                     # 验证必要字段
-                    required_columns = ['物料编码', '物料名称', '物料长描述']
+                    required_columns = ['大类编码', '大类名称', '中类编码', '中类名称', '小类编码', '小类名称', '物料编码', '物料名称', '计量单位', '物料长描述']
                     missing_cols = [col for col in required_columns if col not in df.columns]
 
                     if missing_cols:
@@ -962,21 +1112,35 @@ def main():
 
                                     with col1:
                                         # 相似度分数分布直方图
-                                        fig, ax = plt.subplots(figsize=(8, 5))
-                                        ax.hist(result_df['整体相似度分数'], bins=20, edgecolor='black', color='#3b82f6')
-                                        ax.set_xlabel('相似度分数')
-                                        ax.set_ylabel('数量')
-                                        ax.set_title('相似度分数分布')
+                                        fig, ax = plt.subplots(figsize=(8, 5), facecolor='#111827')
+                                        ax.set_facecolor('#111827')
+                                        ax.hist(result_df['整体相似度分数'], bins=20, edgecolor='#1e293b', color='#06b6d4', alpha=0.85)
+                                        ax.set_xlabel('相似度分数', color='#94a3b8')
+                                        ax.set_ylabel('数量', color='#94a3b8')
+                                        ax.set_title('相似度分数分布', color='#f1f5f9', fontsize=14, fontweight='bold')
+                                        ax.tick_params(colors='#94a3b8')
+                                        for spine in ax.spines.values():
+                                            spine.set_color('#1e293b')
                                         st.pyplot(fig)
                                         plt.close()  # 避免图表重叠
 
                                     with col2:
                                         # 按计算方法分类
                                         method_dist = result_df['计算方法'].value_counts()
-                                        fig, ax = plt.subplots(figsize=(8, 5))
-                                        colors = ['#70ad47', '#ffc000'] if len(method_dist) == 2 else ['#70ad47']
-                                        ax.pie(method_dist.values, labels=method_dist.index, autopct='%1.1f%%', colors=colors)
-                                        ax.set_title('计算方法使用比例')
+                                        fig, ax = plt.subplots(figsize=(8, 5), facecolor='#111827')
+                                        ax.set_facecolor('#111827')
+                                        colors = ['#06b6d4', '#3b82f6', '#10b981']
+                                        wedges, texts, autotexts = ax.pie(
+                                            method_dist.values,
+                                            labels=method_dist.index,
+                                            autopct='%1.1f%%',
+                                            colors=colors[:len(method_dist)],
+                                            textprops={'color': '#94a3b8'}
+                                        )
+                                        for at in autotexts:
+                                            at.set_color('#f1f5f9')
+                                            at.set_fontweight('bold')
+                                        ax.set_title('计算方法使用比例', color='#f1f5f9', fontsize=14, fontweight='bold')
                                         st.pyplot(fig)
                                         plt.close()  # 避免图表重叠
 
@@ -1300,12 +1464,17 @@ def main():
         values = np.random.randint(5, 50, size=30).cumsum()
         chart_data = pd.DataFrame({'日期': dates, '分析次数': values})
 
-        fig, ax = plt.subplots(figsize=(12, 6))
-        ax.plot(chart_data['日期'], chart_data['分析次数'], marker='o', color='#3b82f6', linewidth=2, markersize=6)
-        ax.set_title('近期分析活动趋势', fontsize=16, fontweight='bold', pad=20)
-        ax.set_xlabel('日期', fontsize=12)
-        ax.set_ylabel('分析次数', fontsize=12)
-        ax.grid(True, linestyle='--', alpha=0.6)
+        fig, ax = plt.subplots(figsize=(12, 6), facecolor='#111827')
+        ax.set_facecolor('#111827')
+        ax.plot(chart_data['日期'], chart_data['分析次数'], marker='o', color='#06b6d4', linewidth=2.5, markersize=6, markerfacecolor='#3b82f6', markeredgecolor='#111827', markeredgewidth=1.5)
+        ax.fill_between(chart_data['日期'], chart_data['分析次数'], alpha=0.1, color='#06b6d4')
+        ax.set_title('近期分析活动趋势', fontsize=16, fontweight='bold', pad=20, color='#f1f5f9')
+        ax.set_xlabel('日期', fontsize=12, color='#94a3b8')
+        ax.set_ylabel('分析次数', fontsize=12, color='#94a3b8')
+        ax.tick_params(colors='#94a3b8')
+        ax.grid(True, linestyle='--', alpha=0.3, color='#1e293b')
+        for spine in ax.spines.values():
+            spine.set_color('#1e293b')
         st.pyplot(fig)
         plt.close()  # 避免图表重叠
 
